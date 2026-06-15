@@ -1,4 +1,4 @@
-import { Card, CardContent, Typography } from '@mui/material';
+import { Card, Typography } from 'antd';
 import { useNavigate } from 'react-router-dom';
 import type { Task } from '../../types';
 
@@ -10,18 +10,11 @@ export default function TaskCard({ task }: Props) {
   const navigate = useNavigate();
 
   return (
-    <Card sx={{ mb: 1, cursor: 'pointer' }}>
-      <CardContent>
-        <Typography
-          variant="subtitle2"
-          color="primary"
-          onClick={() => navigate(`/task/${task.id}`)}
-          sx={{ textDecoration: 'underline' }}
-        >
-          #{task.id}
-        </Typography>
-        <Typography variant="body1">{task.title}</Typography>
-      </CardContent>
+    <Card size="small" style={{ marginBottom: 8 }}>
+      <Typography.Link onClick={() => navigate(`/task/${task.id}`)}>
+        #{task.id}
+      </Typography.Link>
+      <Typography.Text> {task.title}</Typography.Text>
     </Card>
   );
 }

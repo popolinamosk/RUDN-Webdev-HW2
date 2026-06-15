@@ -1,4 +1,4 @@
-import { Box, Paper, Typography } from '@mui/material';
+import { Card } from 'antd';
 import type { Task } from '../../types';
 import TaskCard from '../TaskCard/TaskCard';
 
@@ -9,15 +9,10 @@ type Props = {
 
 export default function StatusColumn({ title, tasks }: Props) {
   return (
-    <Paper sx={{ p: 2, minWidth: 280, flex: 1 }}>
-      <Typography variant="h6" sx={{ mb: 2 }}>
-        {title}
-      </Typography>
-      <Box>
-        {tasks.map((task) => (
-          <TaskCard key={task.id} task={task} />
-        ))}
-      </Box>
-    </Paper>
+    <Card title={title} style={{ minWidth: 280, flex: 1 }}>
+      {tasks.map((task) => (
+        <TaskCard key={task.id} task={task} />
+      ))}
+    </Card>
   );
 }
