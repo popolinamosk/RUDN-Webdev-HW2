@@ -1,4 +1,4 @@
-import { Box, CircularProgress } from '@mui/material';
+import { Flex, Spin } from 'antd';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from 'axios';
 import type { Task } from '../types';
@@ -31,12 +31,12 @@ export default function BoardPage() {
     staleTime: Infinity,
   });
 
-  if (isLoading) return <CircularProgress sx={{ m: 4 }} />;
+  if (isLoading) return <Spin size="large" style={{ margin: 32 }} />;
 
   const allTasks = [...(data ?? []), ...existing];
 
   return (
-    <Box sx={{ display: 'flex', gap: 2, p: 3, flexWrap: 'wrap' }}>
+    <Flex gap={16} wrap="wrap">
       {[0, 1, 2].map((status) => (
         <StatusColumn
           key={status}
@@ -44,6 +44,6 @@ export default function BoardPage() {
           tasks={allTasks.filter((t) => t.status === status)}
         />
       ))}
-    </Box>
+    </Flex>
   );
 }
